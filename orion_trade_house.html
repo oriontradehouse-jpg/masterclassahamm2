@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orion Trade House | Premium E-Course</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Outfit for premium elegant look) -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind Config for Custom Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        orion: {
+                            bg: '#080510',
+                            card: '#120C1F',
+                            border: '#2A1B45',
+                            primary: '#8B5CF6',
+                            primaryHover: '#7C3AED',
+                            accent: '#D8B4FE',
+                            text: '#E2E8F0',
+                            muted: '#94A3B8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar for elegant look */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080510;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2A1B45;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8B5CF6;
+        }
+        
+        body {
+            background-color: #080510;
+            color: #E2E8F0;
+            overflow-x: hidden;
+        }
+
+        .accordion-content {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        
+        .accordion-content.open {
+            max-height: 1000px; /* Arbitrary large number */
+            opacity: 1;
+        }
+
+        .video-glow {
+            box-shadow: 0 0 40px rgba(139, 92, 246, 0.15);
+        }
+
+        /* Hide sidebar on mobile by default */
+        @media (max-width: 768px) {
+            .sidebar-mobile-hide {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            .sidebar-mobile-show {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col md:flex-row antialiased selection:bg-orion-primary selection:text-white">
+
+    <!-- Mobile Header/Nav Toggle -->
+    <div class="md:hidden flex items-center justify-between p-4 bg-orion-card border-b border-orion-border z-50 fixed w-full top-0">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-orion-primary to-purple-400 flex items-center justify-center shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                <i class="ph ph-planet text-white text-xl"></i>
+            </div>
+            <span class="font-bold text-lg tracking-wide text-white">ORION</span>
+        </div>
+        <button id="mobileMenuBtn" class="text-orion-text p-2 bg-orion-border/50 rounded-lg">
+            <i class="ph ph-list text-2xl"></i>
+        </button>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="w-full md:w-[380px] h-screen bg-orion-card border-r border-orion-border flex flex-col fixed md:relative z-40 sidebar-mobile-hide md:translate-x-0 pt-[73px] md:pt-0 shrink-0">
+        
+        <!-- Sidebar Header (Desktop) -->
+        <div class="hidden md:flex p-6 items-center gap-3 border-b border-orion-border">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-orion-primary to-purple-400 flex items-center justify-center shadow-[0_0_20px_rgba(139,92,246,0.4)]">
+                <i class="ph-fill ph-planet text-white text-2xl"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-xl tracking-wide text-white leading-tight">ORION</h1>
+                <p class="text-[10px] text-orion-primary uppercase tracking-[0.2em] font-semibold">Tradehouse Elite</p>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="p-5 border-b border-orion-border">
+            <div class="relative">
+                <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-orion-muted"></i>
+                <input type="text" placeholder="Cari materi e-course..." class="w-full bg-[#0d0817] border border-orion-border text-sm rounded-lg pl-9 pr-4 py-2.5 focus:outline-none focus:border-orion-primary focus:ring-1 focus:ring-orion-primary transition-all placeholder:text-orion-muted/70">
+            </div>
+        </div>
+
+        <!-- Progress Mini -->
+        <div class="px-5 py-4 border-b border-orion-border bg-orion-primary/5">
+            <div class="flex items-center gap-4">
+                <div class="relative w-12 h-12 flex items-center justify-center rounded-full border-2 border-orion-primary border-t-orion-border">
+                    <span id="progressPercentageText" class="text-xs font-bold text-orion-accent">0%</span>
+                </div>
+                <div>
+                    <p class="text-xs text-orion-muted font-medium uppercase tracking-wider mb-1">Progress Anda</p>
+                    <p class="text-sm font-semibold text-white"><span id="progressCompletedText">0</span> / <span id="progressTotalText">0</span> Selesai</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module List -->
+        <div id="moduleList" class="flex-1 overflow-y-auto p-4 space-y-3 pb-24 md:pb-4">
+            <!-- Inject via JS -->
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 h-screen overflow-y-auto bg-orion-bg relative pt-[73px] md:pt-0">
+        
+        <!-- Top Header -->
+        <header class="h-20 border-b border-orion-border bg-orion-bg/80 backdrop-blur-xl sticky top-0 z-30 hidden md:flex items-center justify-between px-8">
+            <div class="flex items-center gap-2 text-sm font-medium text-orion-muted">
+                <a href="#" class="hover:text-white transition-colors">Dashboard</a>
+                <i class="ph ph-caret-right text-xs"></i>
+                <span class="text-orion-primary">Crypto Masterclass</span>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <button class="flex items-center gap-2 bg-orion-card border border-orion-border hover:border-orion-primary px-4 py-2 rounded-lg text-sm font-medium transition-all group">
+                    <i class="ph ph-calculator text-orion-primary group-hover:animate-pulse"></i>
+                    Kalkulator Risk & Reward
+                </button>
+                <div class="w-px h-6 bg-orion-border"></div>
+                <div class="flex items-center gap-3 cursor-pointer group">
+                    <div class="text-right">
+                        <p class="text-sm font-semibold text-white group-hover:text-orion-accent transition-colors">Elite Member</p>
+                        <p class="text-xs text-orion-muted">VIP Access</p>
+                    </div>
+                    <img src="https://i.pravatar.cc/150?img=11" alt="Profile" class="w-10 h-10 rounded-full border-2 border-orion-primary/50 group-hover:border-orion-primary transition-all">
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="p-4 md:p-8 max-w-6xl mx-auto pb-20">
+            
+            <!-- Video Player -->
+            <div class="video-glow bg-orion-card rounded-2xl overflow-hidden border border-orion-primary/20 relative w-full mb-6">
+                <!-- Skeleton Loader -->
+                <div id="videoLoader" class="absolute inset-0 bg-orion-card flex items-center justify-center z-10">
+                    <div class="flex flex-col items-center gap-4">
+                        <i class="ph ph-spinner-gap animate-spin text-4xl text-orion-primary"></i>
+                        <p class="text-sm text-orion-muted animate-pulse">Memuat Materi...</p>
+                    </div>
+                </div>
+                <!-- Iframe -->
+                <div class="aspect-video w-full relative">
+                    <iframe 
+                        id="mainVideoPlayer"
+                        class="absolute top-0 left-0 w-full h-full border-0" 
+                        src="" 
+                        allow="autoplay; fullscreen; encrypted-media; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- Video Info & Controls -->
+            <div class="flex flex-col lg:flex-row gap-6 justify-between items-start mb-10">
+                <div class="flex-1">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span id="badgeModuleName" class="px-3 py-1 bg-orion-primary/10 border border-orion-primary/30 rounded-full text-xs font-semibold text-orion-accent tracking-wide uppercase">
+                            MODUL KELAS
+                        </span>
+                    </div>
+                    <h2 id="videoTitle" class="text-2xl md:text-3xl font-bold text-white mb-2 leading-snug">
+                        Pilih Materi di Sidebar untuk Memulai
+                    </h2>
+                    <p id="videoSubtitle" class="text-orion-muted text-sm md:text-base">
+                        Selesaikan materi ini untuk membuka kunci tahap selanjutnya.
+                    </p>
+                </div>
+
+                <div class="w-full lg:w-auto shrink-0 flex gap-3 mt-4 lg:mt-0">
+                    <button id="btnPrev" class="px-5 py-3 rounded-xl border border-orion-border bg-orion-card hover:bg-orion-border/50 text-white font-medium transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <i class="ph ph-caret-left"></i>
+                        <span class="hidden md:inline">Sebelumnya</span>
+                    </button>
+                    <button id="btnComplete" class="flex-1 lg:flex-none px-6 py-3 rounded-xl bg-gradient-to-r from-orion-primary to-purple-600 hover:from-purple-500 hover:to-orion-primary text-white font-semibold transition-all shadow-[0_0_20px_rgba(139,92,246,0.3)] flex items-center justify-center gap-2 group">
+                        <i class="ph ph-check-circle text-xl group-hover:scale-110 transition-transform"></i>
+                        Selesai & Lanjutkan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabs / Notes -->
+            <div class="bg-orion-card border border-orion-border rounded-2xl overflow-hidden">
+                <div class="flex border-b border-orion-border bg-[#160E27]">
+                    <button class="px-6 py-4 text-sm font-semibold text-orion-primary border-b-2 border-orion-primary bg-orion-primary/5">Ringkasan Materi</button>
+                    <button class="px-6 py-4 text-sm font-medium text-orion-muted hover:text-white transition-colors">Catatan Anda</button>
+                    <button class="px-6 py-4 text-sm font-medium text-orion-muted hover:text-white transition-colors">Diskusi</button>
+                </div>
+                <div class="p-6 md:p-8 text-orion-text text-sm md:text-base leading-relaxed space-y-4">
+                    <p>Selamat datang di silabus eksklusif <strong>Orion Trade House Academy</strong>. Pastikan Anda menonton video ini hingga selesai sebelum melanjutkan ke materi berikutnya.</p>
+                    
+                    <div class="p-4 rounded-xl border border-orion-primary/20 bg-orion-primary/5 flex items-start gap-3 mt-6">
+                        <i class="ph-fill ph-info text-orion-primary text-xl mt-0.5"></i>
+                        <div>
+                            <h4 class="font-semibold text-white mb-1">Tips Belajar Efektif</h4>
+                            <p class="text-orion-muted text-sm">Gunakan headset untuk kualitas suara terbaik. Catat poin-poin penting mengenai psikologi trading dan money management karena itu adalah pondasi utama sebelum mendalami teknikal analisis.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- OVERLAY MOBILE -->
+    <div id="mobileOverlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-30 hidden"></div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA COURSE ---
+        // Mengubah link Drive menjadi preview format di dalam data mentah
+        const rawData = [
+            {
+                title: "MATERI SAHAM KELAS 5 - MULTIBAGGER",
+                videos: [
+                    { title: "1. STOCK MARKET: THE BASIC", url: "https://drive.google.com/file/d/1-CWGAqxhGWx7aywFFcKLbMo8AYfXqb_C/view?usp=drivesdk" },
+                    { title: "2. MINDSET & PSIKOLOGI", url: "https://drive.google.com/file/d/1gLSxIzuQat0WX2nwUrzX7Jf4_esL5LlB/view?usp=drivesdk" },
+                    { title: "3. SKIL TO WIN TO MARKET", url: "https://drive.google.com/file/d/1so2dDcAgpT2Bv1jM1PkegSIIVt6S6yaw/view?usp=drivesdk" },
+                    { title: "4. MONY MANAGEMENT", url: "https://drive.google.com/file/d/1rnGolH_LTUICu6bqznfVJQ9LtyE6NKII/view?usp=drivesdk" },
+                    { title: "5. OFFLINE CLAS", url: "https://drive.google.com/file/d/1mHo3BUy5F-D2q4rAZZDwCXZw1nBHLXeE/view?usp=drivesdk" }
+                ]
+            },
+            {
+                title: "FOREX GOLD - ULTIMATE TEKNIKAL",
+                videos: [
+                    { title: "Teknikal Analisis Bagian 1", url: "https://drive.google.com/file/d/1c671vSqYqT3Vq51etHoZ03Xsj8r7Sg-i/view?usp=drive_link" },
+                    { title: "Teknikal Analisis Bagian 2", url: "https://drive.google.com/file/d/1Yv5BmaY7RbcMXoiOETL-fjphBLJe4YIW/view?usp=drive_link" },
+                    { title: "Teknikal Analisis Bagian 3", url: "https://drive.google.com/file/d/1dCBPP5aTgB83oj409fDUHawm3RkEOGBZ/view?usp=drive_link" },
+                    { title: "Teknikal Analisis Bagian 4", url: "https://drive.google.com/file/d/1VfXWjAJwqkW4j3GpX0H6lHrAAgPdXz1m/view?usp=drive_link" },
+                    { title: "Teknikal Analisis Bagian 5", url: "https://drive.google.com/file/d/1DafdTq8MYbualiYdUJn1xVkzC7XPTkcz/view?usp=drive_link" },
+                    { title: "Teknikal Analisis Bagian 6", url: "https://drive.google.com/file/d/16YmQrD_7cKUcpQT9RXaoZSNmfGgZIi5y/view?usp=drive_link" },
+                    { title: "Teknikal Analisis Bagian 7", url: "https://drive.google.com/file/d/1Oz2ClcMjzNhyziDhT3kzjXbh4qov1x9M/view?usp=drive_link" },
+                    { title: "Teknikal Analisis Bagian 8", url: "https://drive.google.com/file/d/12D-g2HK3FyZV7DdhSgu8Oc6OTZ2Jf9jP/view?usp=drive_link" },
+                    { title: "Teknikal Analisis Bagian 9", url: "https://drive.google.com/file/d/1uDikob8IRCuNSdnUYSTFRbffEQOdgR71/view?usp=drive_link" },
+                    { title: "Teknikal Analisis Bagian 10", url: "https://drive.google.com/file/d/1aqkPNxesVJy7aLH1NPFXh88D9OWrryvo/view?usp=drive_link" }
+                ]
+            },
+            {
+                title: "FOREX GOLD - PRICE ACTION PEMULA",
+                videos: [
+                    { title: "Price Action Bagian 1", url: "https://drive.google.com/file/d/1zoQZSHyIftQYTICfI52Epe22oW3563pq/view?usp=drive_link" },
+                    { title: "Price Action Bagian 2", url: "https://drive.google.com/file/d/1Tn8tkoxJKSMvttDt-1rIUNRw1DKJA6VM/view?usp=drive_link" },
+                    { title: "Price Action Bagian 3", url: "https://drive.google.com/file/d/1vy_6An_DEF59QnA_roWjCGGR_jUnWBjn/view?usp=drive_link" },
+                    { title: "Price Action Bagian 4", url: "https://drive.google.com/file/d/1wmP77tpKGmsj0TYT5IUwVxdrku8UJr7R/view?usp=drive_link" },
+                    { title: "Price Action Bagian 5", url: "https://drive.google.com/file/d/1_noU-fF27mn5vOvip1U0vkmeEapnJWNy/view?usp=drive_link" },
+                    { title: "Price Action Bagian 6", url: "https://drive.google.com/file/d/1uaN6OdWlxXP5EvYNj1g7V5euymi7RYnY/view?usp=drive_link" },
+                    { title: "Price Action Bagian 7", url: "https://drive.google.com/file/d/1KJ0o9Qk7m23i7SLKazv0Z9wc-Ls1wEAZ/view?usp=drive_link" },
+                    { title: "Price Action Bagian 8", url: "https://drive.google.com/file/d/1Zp2FJWIEFbW5Zg0t4bfU1-3GG8XkpSiy/view?usp=drive_link" },
+                    { title: "Price Action Bagian 9", url: "https://drive.google.com/file/d/1AphcfOCKe8jwITBIn-0sw21b3lqwl9PV/view?usp=drive_link" }
+                ]
+            },
+            {
+                title: "FOREX GOLD - CHART PATTREN",
+                videos: [
+                    { title: "Chart Pattern Seri 1", url: "https://drive.google.com/file/d/1uuMky7b1eH37m_pL-MktOKcetwf-ivJm/view?usp=drive_link" },
+                    { title: "Chart Pattern Seri 2", url: "https://drive.google.com/file/d/1Dvd786ONq_Pyjqjvse914PngBqWePi_j/view?usp=drive_link" },
+                    { title: "Chart Pattern Seri 3", url: "https://drive.google.com/file/d/1dS19NApL_M91_x6CJLl36VSFJgj92wGp/view?usp=drive_link" },
+                    { title: "Chart Pattern Seri 4", url: "https://drive.google.com/file/d/1ByklS1J4UWDjMTR-NV_KyPKUAbLXyGZr/view?usp=drive_link" },
+                    { title: "Chart Pattern Seri 5", url: "https://drive.google.com/file/d/1JUX8gxh2C2sRG-HUQGxLuID_U8okwWRA/view?usp=drive_link" }
+                ]
+            },
+            {
+                title: "A-SHOOP MATERI - NEWBIE",
+                videos: [
+                    { title: "Newbie Materi 1", url: "https://drive.google.com/file/d/1LBLU0jc14yId2vOGDMpttAL_JYKYE0nW/view?usp=drive_link" },
+                    { title: "Newbie Materi 2", url: "https://drive.google.com/file/d/1--gY_GO-ApqPgfd5vp2Gdyb3aNPLPSXR/view?usp=drive_link" },
+                    { title: "Newbie Materi 3", url: "https://drive.google.com/file/d/1PZ36ud45F0hw7k1OMmpg3LeYSXc-pCFc/view?usp=drive_link" },
+                    { title: "Newbie Materi 4", url: "https://drive.google.com/file/d/14UzRi9glNkWcVpKVrPmjz4bsYYicCQjX/view?usp=drive_link" },
+                    { title: "Newbie Materi 5", url: "https://drive.google.com/file/d/1rvVB0_KxMvpbGdQDmrEofmUvl23BY09u/view?usp=drive_link" }
+                ]
+            },
+            {
+                title: "KELAS 6 - INVESTOR SAHAM BAGIAN 1",
+                videos: [
+                    { title: "1. FUTURE VALEU", url: "https://drive.google.com/file/d/1OpVuD057nBHFCyJY7RBHpRanPpN2AcbT/view?usp=drive_link" },
+                    { title: "2. MEMBACA ASET PERUSAHAAN", url: "https://drive.google.com/file/d/1jWLwRUH4-UKYRTWNHEkGV87Qa98lVuHM/view?usp=drive_link" },
+                    { title: "3. MEMBACA EQUITAS", url: "https://drive.google.com/file/d/1c-nE-P4W-ntK2luzBW9siin3H8OrwL6I/view?usp=drive_link" },
+                    { title: "4. MEMBACA LAPORAN ARUS KAS", url: "https://drive.google.com/file/d/1bJAEVAwtLunTQgOk3c3IO2UOsfdC9tyA/view?usp=drive_link" },
+                    { title: "5. MEMBACA LIABLITAS", url: "https://drive.google.com/file/d/1Lhhxi7G893kayemA9KIBBYjpDdI-2Fza/view?usp=drive_link" },
+                    { title: "6. MEMBACA NERACA", url: "https://drive.google.com/file/d/1MGB_oAEe--MDys3XCsNgoiNZjWQjwElB/view?usp=drive_link" },
+                    { title: "7. KINERJA PORTOFOLIO", url: "https://drive.google.com/file/d/1L_Iie_BSHh4Y3gXMUeucKEjgzMsnxd0X/view?usp=drive_link" },
+                    { title: "8. VALUASI HARGA WAJAR", url: "https://drive.google.com/file/d/1HQijwPAtEmyzL_l6Pq6mPZxt-PAgCJCN/view?usp=drive_link" }
+                ]
+            },
+            {
+                title: "KELAS 7 - KELAS SAHAM EMVEST",
+                videos: [
+                    { title: "1. CARA PEKEK EMVEST", url: "https://drive.google.com/file/d/1OaiVUj1geTdS3BxnLfDVR5mPFywwJxRX/view?usp=drive_link" },
+                    { title: "2. MULAI INVESTASI SAHAM", url: "https://drive.google.com/file/d/1IWSGZRhCPU3oWKAuTz1VnipdYASV80Jf/view?usp=drivesdk" },
+                    { title: "3. MEMBACA TABEL SAHAM", url: "https://drive.google.com/file/d/1Ikdz9xRtXyNz7wE56se4Ho8uUO1x29bF/view?usp=drivesdk" },
+                    { title: "4. CREAT A PORTOFOLIO", url: "https://drive.google.com/file/d/1iSdrQtXSqCJXBcWXGQIn5C7JRIWLE_BG/view?usp=drivesdk" },
+                    { title: "5. GOLDEN RULES MONY MANAGE", url: "https://drive.google.com/file/d/1C_TjrRf5YdIlzP_bg8gqYRgmjFuwqF7C/view?usp=drivesdk" },
+                    { title: "6. PENGALAMAN BERINVESTASI", url: "https://drive.google.com/file/d/1d8p4THIMCltZRhhTJIoNtsufFccbaKLf/view?usp=drivesdk" },
+                    { title: "7. CARA SCALPING", url: "https://drive.google.com/file/d/1URRd1Rc35mlVfrsN3uXNsaFsau7vXvkT/view?usp=drivesdk" },
+                    { title: "8. STARTEGI UTAMA", url: "https://drive.google.com/file/d/1L7Ya0LEA0ZcrUdL_cCy2nTROtudvvpX8/view?usp=drivesdk" },
+                    { title: "9. KONSEP NABUNG SAHAM", url: "https://drive.google.com/file/d/13rQD4HA8ahVMcJxkrpNmF4iMktZGwrAd/view?usp=drivesdk" },
+                    { title: "10. INDEX SAHAM INDONESIA", url: "https://drive.google.com/file/d/1LHQTEmFodCvxITHkFejYXSe1HKNT7pKT/view?usp=drivesdk" }
+                ]
+            }
+        ];
+
+        // Format Tautan Otomatis
+        const courses = rawData.map(module => ({
+            ...module,
+            videos: module.videos.map(video => ({
+                ...video,
+                // Ganti view?usp=drivesdk atau view?usp=drive_link dengan preview
+                embedUrl: video.url.replace(/\/view\?usp=[a-zA-Z0-9_]+/, '/preview')
+            }))
+        }));
+
+        // State Global
+        let currentModuleIndex = 0;
+        let currentVideoIndex = 0;
+        let completedVideos = new Set();
+        let totalVideos = courses.reduce((acc, curr) => acc + curr.videos.length, 0);
+
+        // DOM Elements
+        const moduleListEl = document.getElementById('moduleList');
+        const mainVideoPlayer = document.getElementById('mainVideoPlayer');
+        const videoTitle = document.getElementById('videoTitle');
+        const badgeModuleName = document.getElementById('badgeModuleName');
+        const videoLoader = document.getElementById('videoLoader');
+        const btnComplete = document.getElementById('btnComplete');
+        const btnPrev = document.getElementById('btnPrev');
+        
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
+        // Toggle Sidebar Mobile
+        function toggleSidebar() {
+            const isHidden = sidebar.classList.contains('sidebar-mobile-hide');
+            if(isHidden) {
+                sidebar.classList.remove('sidebar-mobile-hide');
+                sidebar.classList.add('sidebar-mobile-show');
+                mobileOverlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('sidebar-mobile-hide');
+                sidebar.classList.remove('sidebar-mobile-show');
+                mobileOverlay.classList.add('hidden');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleSidebar);
+        mobileOverlay.addEventListener('click', toggleSidebar);
+
+        // Render Sidebar
+        function renderSidebar() {
+            moduleListEl.innerHTML = '';
+            
+            courses.forEach((module, mIdx) => {
+                const moduleCompletedCount = module.videos.filter((_, vIdx) => completedVideos.has(`${mIdx}-${vIdx}`)).length;
+                const isModuleOpen = mIdx === currentModuleIndex; // Auto open active module
+                
+                const moduleHTML = `
+                    <div class="border border-orion-border rounded-xl bg-orion-card overflow-hidden transition-colors ${isModuleOpen ? 'border-orion-primary/50 ring-1 ring-orion-primary/20' : ''}">
+                        <!-- Header Accordion -->
+                        <button onclick="toggleAccordion(${mIdx})" class="w-full px-4 py-4 flex items-center justify-between bg-[#160E27] hover:bg-[#1A1230] transition-colors">
+                            <div class="flex flex-col items-start text-left">
+                                <h3 class="text-sm font-semibold text-white mb-1 line-clamp-1">${module.title}</h3>
+                                <p class="text-[11px] text-orion-muted font-medium">${moduleCompletedCount} / ${module.videos.length} SELESAI</p>
+                            </div>
+                            <div class="w-8 h-8 rounded-full bg-orion-bg flex items-center justify-center shrink-0">
+                                <i id="icon-m-${mIdx}" class="ph ph-caret-${isModuleOpen ? 'up' : 'down'} text-orion-primary"></i>
+                            </div>
+                        </button>
+                        
+                        <!-- List Video -->
+                        <div id="content-m-${mIdx}" class="accordion-content ${isModuleOpen ? 'open' : ''} bg-[#0A0710]">
+                            <div class="flex flex-col py-2">
+                                ${module.videos.map((video, vIdx) => {
+                                    const isComplete = completedVideos.has(`${mIdx}-${vIdx}`);
+                                    const isActive = mIdx === currentModuleIndex && vIdx === currentVideoIndex;
+                                    return `
+                                    <button onclick="playVideo(${mIdx}, ${vIdx})" class="w-full px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-all relative ${isActive ? 'bg-orion-primary/10' : ''}">
+                                        ${isActive ? '<div class="absolute left-0 top-0 bottom-0 w-1 bg-orion-primary shadow-[0_0_10px_rgba(139,92,246,1)]"></div>' : ''}
+                                        
+                                        <div class="shrink-0 w-6 h-6 flex items-center justify-center">
+                                            ${isComplete 
+                                                ? '<i class="ph-fill ph-check-circle text-green-500 text-lg"></i>' 
+                                                : (isActive 
+                                                    ? '<i class="ph-fill ph-play-circle text-orion-primary text-xl"></i>' 
+                                                    : '<i class="ph ph-play-circle text-orion-muted text-lg"></i>')
+                                            }
+                                        </div>
+                                        
+                                        <div class="text-left flex-1">
+                                            <p class="text-xs ${isActive ? 'text-orion-accent font-semibold' : (isComplete ? 'text-gray-400' : 'text-gray-300')} line-clamp-2">${video.title}</p>
+                                        </div>
+                                    </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                moduleListEl.insertAdjacentHTML('beforeend', moduleHTML);
+            });
+
+            updateProgress();
+        }
+
+        // Accordion Logic
+        window.toggleAccordion = function(mIdx) {
+            const content = document.getElementById(`content-m-${mIdx}`);
+            const icon = document.getElementById(`icon-m-${mIdx}`);
+            
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                icon.classList.replace('ph-caret-up', 'ph-caret-down');
+            } else {
+                content.classList.add('open');
+                icon.classList.replace('ph-caret-down', 'ph-caret-up');
+            }
+        };
+
+        // Play Video Logic
+        window.playVideo = function(mIdx, vIdx) {
+            currentModuleIndex = mIdx;
+            currentVideoIndex = vIdx;
+            
+            const videoData = courses[mIdx].videos[vIdx];
+            
+            // Update UI Details
+            badgeModuleName.innerText = courses[mIdx].title;
+            videoTitle.innerText = videoData.title;
+            
+            // Tampilkan loader, ubah iframe
+            videoLoader.style.display = 'flex';
+            mainVideoPlayer.src = videoData.embedUrl;
+            
+            // Sembunyikan loader saat iframe selesai dimuat
+            mainVideoPlayer.onload = function() {
+                setTimeout(() => { videoLoader.style.display = 'none'; }, 500); // Simulasi delay halus
+            };
+
+            // Update status tombol
+            updateButtonState();
+
+            // Re-render sidebar untuk update active state & progress per modul
+            renderSidebar();
+
+            // Auto close mobile sidebar on select
+            if(window.innerWidth < 768) {
+                sidebar.classList.add('sidebar-mobile-hide');
+                sidebar.classList.remove('sidebar-mobile-show');
+                mobileOverlay.classList.add('hidden');
+            }
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // Button State (Prev/Next)
+        function updateButtonState() {
+            // Cek apakah ada materi sebelumnya
+            if (currentModuleIndex === 0 && currentVideoIndex === 0) {
+                btnPrev.disabled = true;
+            } else {
+                btnPrev.disabled = false;
+            }
+
+            // Cek apakah video ini sudah selesai
+            const isCompleted = completedVideos.has(`${currentModuleIndex}-${currentVideoIndex}`);
+            if(isCompleted) {
+                btnComplete.innerHTML = '<i class="ph-fill ph-check-circle text-xl"></i> Sudah Selesai';
+                btnComplete.classList.replace('from-orion-primary', 'from-green-600');
+                btnComplete.classList.replace('to-purple-600', 'to-emerald-500');
+            } else {
+                btnComplete.innerHTML = '<i class="ph ph-check-circle text-xl"></i> Selesai & Lanjutkan';
+                btnComplete.classList.replace('from-green-600', 'from-orion-primary');
+                btnComplete.classList.replace('to-emerald-500', 'to-purple-600');
+            }
+        }
+
+        // Action Buttons Event
+        btnComplete.addEventListener('click', () => {
+            // Tandai selesai
+            completedVideos.add(`${currentModuleIndex}-${currentVideoIndex}`);
+            
+            // Cari video berikutnya
+            let nextVIdx = currentVideoIndex + 1;
+            let nextMIdx = currentModuleIndex;
+
+            if (nextVIdx >= courses[currentModuleIndex].videos.length) {
+                // Ke modul berikutnya
+                nextMIdx++;
+                nextVIdx = 0;
+            }
+
+            // Jika masih ada video, putar
+            if (nextMIdx < courses.length) {
+                playVideo(nextMIdx, nextVIdx);
+            } else {
+                // Course tamat
+                updateButtonState();
+                renderSidebar();
+                alert("Selamat! Anda telah menyelesaikan semua materi Orion Trade House.");
+            }
+        });
+
+        btnPrev.addEventListener('click', () => {
+            let prevVIdx = currentVideoIndex - 1;
+            let prevMIdx = currentModuleIndex;
+
+            if (prevVIdx < 0) {
+                prevMIdx--;
+                if (prevMIdx >= 0) {
+                    prevVIdx = courses[prevMIdx].videos.length - 1;
+                    playVideo(prevMIdx, prevVIdx);
+                }
+            } else {
+                playVideo(prevMIdx, prevVIdx);
+            }
+        });
+
+        // Update Global Progress
+        function updateProgress() {
+            const completedCount = completedVideos.size;
+            const percentage = Math.round((completedCount / totalVideos) * 100);
+            
+            document.getElementById('progressCompletedText').innerText = completedCount;
+            document.getElementById('progressTotalText').innerText = totalVideos;
+            document.getElementById('progressPercentageText').innerText = `${percentage}%`;
+        }
+
+        // INIT
+        document.addEventListener('DOMContentLoaded', () => {
+            // Inisialisasi total video dan render awal
+            document.getElementById('progressTotalText').innerText = totalVideos;
+            
+            // Putar video pertama secara default
+            if(courses.length > 0 && courses[0].videos.length > 0) {
+                playVideo(0, 0);
+            } else {
+                renderSidebar();
+            }
+        });
+
+    </script>
+</body>
+</html>
